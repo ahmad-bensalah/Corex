@@ -72,11 +72,15 @@ OnDemand portal shows the queue by user. The numbers come from this cluster. Det
 [Fair-share and quotas](#fair-share-and-quotas) and
 [MPI across two nodes](#mpi-across-two-nodes).
 
-## Architecture
+## At a glance
 
 <p align="center">
   <img src="assets/architecture.gif" alt="Animated diagram, How Corex Runs an HPC Cluster from Code: Vagrant, VirtualBox and Ansible build a 3-node SLURM cluster: fair-share, quotas, MPI, monitoring." width="900">
 </p>
+
+This animation follows one job through the cluster. A researcher submits it from the Open OnDemand portal, slurmctld queues it with fair-share between teams, and the quota check decides whether it runs now or waits. The compute nodes run it on shared NFS storage, while slurmdbd records it and Prometheus and Grafana watch the nodes. Vagrant, VirtualBox and Ansible build all of it with one `vagrant up`. The detailed layout is in the next section.
+
+## Architecture
 
 <p align="center">
   <img src="assets/architecture.svg" alt="Corex architecture: a browser reaches Open OnDemand and Grafana on slurm-master. slurm-master runs slurmctld, slurmdbd with MariaDB, the NFS server, Prometheus and Grafana, and shares /shared over NFS with two compute nodes that run slurmd. MUNGE signs every message." width="900">
