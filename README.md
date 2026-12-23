@@ -75,6 +75,10 @@ OnDemand portal shows the queue by user. The numbers come from this cluster. Det
 ## Architecture
 
 <p align="center">
+  <img src="assets/architecture.gif" alt="Animated diagram, How Corex Runs an HPC Cluster from Code: Vagrant, VirtualBox and Ansible build a 3-node SLURM cluster: fair-share, quotas, MPI, monitoring." width="900">
+</p>
+
+<p align="center">
   <img src="assets/architecture.svg" alt="Corex architecture: a browser reaches Open OnDemand and Grafana on slurm-master. slurm-master runs slurmctld, slurmdbd with MariaDB, the NFS server, Prometheus and Grafana, and shares /shared over NFS with two compute nodes that run slurmd. MUNGE signs every message." width="900">
 </p>
 
